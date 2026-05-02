@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>{% block title %}SENTECH GRH{% endblock %}</title>
+
+        <link rel="stylesheet"
+              href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.2/css/bootstrap.min.css"
+              crossorigin="anonymous">
+
+        <style>
+            body { background-color: #f8f9fa; }
+            .navbar-brand { font-weight: 700; letter-spacing: .5px; }
+            footer { background: #343a40; color: #adb5bd; }
+        </style>
+
+        {% block stylesheets %}{% endblock %}
+    </head>
+    <body>
+
+        {# ------------------------------------------------------------------ #}
+        {# Navbar                                                              #}
+        {# ------------------------------------------------------------------ #}
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <a class="navbar-brand" href="{{ path('app_employe_index') }}">
+                SENTECH <span class="text-warning">GRH</span>
+            </a>
+            <button class="navbar-toggler" type="button"
+                    data-toggle="collapse" data-target="#navMain"
+                    aria-controls="navMain" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_employe_index') }}">
+                            Employés
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_employe_create') }}">
+                            Nouvel employé
+                        </a>
+                    </li>
+                </ul>
+                <span class="navbar-text text-muted small mr-2">
+                    Gestion des Ressources Humaines
+                </span>
+            </div>
+        </nav>
+
+        {# ------------------------------------------------------------------ #}
+        {# Flash messages                                                      #}
+        {# ------------------------------------------------------------------ #}
+        <div class="container mt-3">
+            {% for msg in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>Succès&nbsp;:</strong> {{ msg }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Fermer">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+
+            {% for msg in app.flashes('error') %}
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>Erreur&nbsp;:</strong> {{ msg }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Fermer">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+
+            {% for msg in app.flashes('warning') %}
+                <div class="alert alert-warning alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>Attention&nbsp;:</strong> {{ msg }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Fermer">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+
+        {# ------------------------------------------------------------------ #}
+        {# Contenu principal                                                   #}
+        {# ------------------------------------------------------------------ #}
+        <div class="container mt-4 mb-5">
+            {% block body %}{% endblock %}
+        </div>
+
+        <footer class="py-3 text-center">
+            <small>&copy; {{ "now"|date("Y") }} SENTECH — Système de Gestion des Ressources Humaines</small>
+        </footer>
+
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+                crossorigin="anonymous"></script>
+
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

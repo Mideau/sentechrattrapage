@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_4_layout.html.twig' %}
+
+{% block title %}Nouvel employé — SENTECH GRH{% endblock %}
+
+{% block body %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_employe_index') }}">Employés</a>
+        </li>
+        <li class="breadcrumb-item active">Nouvel employé</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Créer un nouvel employé</h5>
+            </div>
+            <div class="card-body">
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+                {{ form_errors(form) }}
+
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        {{ form_label(form.matricule) }}
+                        {{ form_widget(form.matricule) }}
+                        {{ form_errors(form.matricule) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        {{ form_label(form.nom) }}
+                        {{ form_widget(form.nom) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        {{ form_label(form.prenom) }}
+                        {{ form_widget(form.prenom) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.dateNaissance) }}
+                        {{ form_widget(form.dateNaissance) }}
+                        {{ form_errors(form.dateNaissance) }}
+                    </div>
+                    <div class="form-group col-md-3">
+                        {{ form_label(form.genre) }}
+                        {{ form_widget(form.genre) }}
+                        {{ form_errors(form.genre) }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.departement) }}
+                        {{ form_widget(form.departement) }}
+                        {{ form_errors(form.departement) }}
+                    </div>
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.poste) }}
+                        {{ form_widget(form.poste) }}
+                        {{ form_errors(form.poste) }}
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <a href="{{ path('app_employe_index') }}" class="btn btn-secondary">
+                        Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Créer l'employé
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

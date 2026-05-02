@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_4_layout.html.twig' %}
+
+{% block title %}Ajouter un contrat — {{ employe.nom }} {{ employe.prenom }}{% endblock %}
+
+{% block body %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_employe_index') }}">Employés</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_employe_details', {id: employe.id}) }}">
+                {{ employe.nom }} {{ employe.prenom }}
+            </a>
+        </li>
+        <li class="breadcrumb-item active">Ajouter un contrat</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        {# Rappel employé #}
+        <div class="alert alert-info d-flex align-items-center mb-4">
+            <div>
+                <strong>Employé :</strong> {{ employe.prenom }} {{ employe.nom }}
+                <span class="text-muted">({{ employe.matricule }})</span><br>
+                <small>
+                    Poste : {{ employe.poste ? employe.poste.intitule : '—' }}
+                    {% if employe.poste %}
+                        &nbsp;—&nbsp;
+                        Fourchette : {{ employe.poste.salaireMin|number_format(0, ',', ' ') }}
+                        à {{ employe.poste.salaireMax|number_format(0, ',', ' ') }} FCFA
+                    {% endif %}
+                </small>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Nouveau contrat</h5>
+            </div>
+            <div class="card-body">
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+                {{ form_errors(form) }}
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.typeContrat) }}
+                        {{ form_widget(form.typeContrat) }}
+                        {{ form_errors(form.typeContrat) }}
+                    </div>
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.salaireBase) }}
+                        {{ form_widget(form.salaireBase) }}
+                        {{ form_errors(form.salaireBase) }}
+                        {% if employe.poste %}
+                            <small class="form-text text-muted">
+                                Min : {{ employe.poste.salaireMin|number_format(0, ',', ' ') }} FCFA —
+                                Max : {{ employe.poste.salaireMax|number_format(0, ',', ' ') }} FCFA
+                            </small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.dateDebut) }}
+                        {{ form_widget(form.dateDebut) }}
+                        {{ form_errors(form.dateDebut) }}
+                    </div>
+                    <div class="form-group col-md-6">
+                        {{ form_label(form.dateFin) }}
+                        {{ form_widget(form.dateFin) }}
+                        {{ form_errors(form.dateFin) }}
+                        <small class="form-text text-muted">
+                            Obligatoire pour CDD et Stage. Laisser vide pour CDI.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form_widget(form.periodeEssai) }}
+                    {{ form_errors(form.periodeEssai) }}
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <a href="{{ path('app_employe_details', {id: employe.id}) }}"
+                       class="btn btn-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-success">
+                        Enregistrer le contrat
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Supprimer {{ employe.nom }} {{ employe.prenom }} — SENTECH GRH{% endblock %}
+
+{% block body %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_employe_index') }}">Employés</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_employe_details', {id: employe.id}) }}">
+                {{ employe.nom }} {{ employe.prenom }}
+            </a>
+        </li>
+        <li class="breadcrumb-item active text-danger">Supprimer</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Confirmer la suppression</h5>
+            </div>
+            <div class="card-body text-center py-4">
+
+                <div class="mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"
+                         fill="currentColor" class="text-danger" viewBox="0 0 16 16">
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                        <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
+                    </svg>
+                </div>
+
+                <h5>Êtes-vous certain de vouloir supprimer cet employé ?</h5>
+
+                <p class="text-muted mb-1">
+                    Cette action est <strong>irréversible</strong>.
+                    Toutes les données associées (contrats, évaluations, congés) seront également supprimées.
+                </p>
+
+                <div class="alert alert-warning text-left mt-3 mb-4">
+                    <strong>Employé concerné :</strong><br>
+                    <span class="h6">{{ employe.prenom }} {{ employe.nom }}</span>
+                    <small class="text-muted d-block">Matricule : {{ employe.matricule }}</small>
+                    <small class="text-muted d-block">
+                        Département : {{ employe.departement ? employe.departement.nom : '—' }}
+                    </small>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{{ path('app_employe_details', {id: employe.id}) }}"
+                       class="btn btn-secondary mr-3">
+                        Annuler
+                    </a>
+                    <form method="post"
+                          action="{{ path('app_employe_delete', {id: employe.id}) }}"
+                          style="display:inline">
+                        <button type="submit" class="btn btn-danger">
+                            Oui, supprimer définitivement
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

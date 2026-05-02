@@ -1,0 +1,228 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ employe.prenom }} {{ employe.nom }} — SENTECH GRH{% endblock %}
+
+{% set statutLabels  = {'EN_ATTENTE': 'En attente', 'APPROUVE': 'Approuvé', 'REFUSE': 'Refusé'} %}
+{% set statutClasses = {'EN_ATTENTE': 'badge-warning text-dark', 'APPROUVE': 'badge-success', 'REFUSE': 'badge-danger'} %}
+
+{% block body %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{{ path('app_employe_index') }}">Employés</a>
+        </li>
+        <li class="breadcrumb-item active">
+            {{ employe.prenom }} {{ employe.nom }}
+        </li>
+    </ol>
+</nav>
+
+{# ---- Actions en-tête ---------------------------------------------------- #}
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <h2 class="mb-0">
+        {{ employe.prenom }} {{ employe.nom }}
+        <small class="text-muted h5">— {{ employe.matricule }}</small>
+    </h2>
+    <div>
+        <a href="{{ path('app_employe_edit', {id: employe.id}) }}"
+           class="btn btn-warning btn-sm">Modifier</a>
+        <a href="{{ path('app_employe_delete', {id: employe.id}) }}"
+           class="btn btn-danger btn-sm ml-1">Supprimer</a>
+    </div>
+</div>
+
+<div class="row">
+
+    {# ---- Informations personnelles --------------------------------------- #}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <strong>Informations personnelles</strong>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Matricule</span>
+                    <code>{{ employe.matricule }}</code>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Nom complet</span>
+                    <span>{{ employe.prenom }} {{ employe.nom }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Email</span>
+                    <a href="mailto:{{ employe.email }}">{{ employe.email }}</a>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Date de naissance</span>
+                    <span>{{ employe.dateNaissance|date('d/m/Y') }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Genre</span>
+                    <span>{{ employe.genre == 'M' ? 'Masculin' : 'Féminin' }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    {# ---- Affectation ----------------------------------------------------- #}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <strong>Affectation</strong>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Département</span>
+                    <span>{{ employe.departement ? employe.departement.nom : '—' }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Poste</span>
+                    <span>{{ employe.poste ? employe.poste.intitule : '—' }}</span>
+                </li>
+                {% if employe.poste %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Niveau hiérarchique</span>
+                        <span>{{ employe.poste.niveauHierarchique }}/5</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Fourchette salariale</span>
+                        <span>
+                            {{ employe.poste.salaireMin|number_format(0, ',', ' ') }}
+                            –
+                            {{ employe.poste.salaireMax|number_format(0, ',', ' ') }} FCFA
+                        </span>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+</div>{# /row #}
+
+{# ---- Contrat actif ------------------------------------------------------- #}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <strong>Contrat actif</strong>
+        {% if not contratActif %}
+            <a href="{{ path('app_employe_ajouter_contrat', {id: employe.id}) }}"
+               class="btn btn-sm btn-success">+ Ajouter un contrat</a>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        {% if contratActif %}
+            <div class="row">
+                <div class="col-sm-3">
+                    <dt class="text-muted small">Type</dt>
+                    {% if contratActif.typeContrat.value == 'CDI' %}
+                        <span class="badge badge-success badge-pill px-3 py-2">CDI</span>
+                    {% elseif contratActif.typeContrat.value == 'CDD' %}
+                        <span class="badge badge-warning text-dark badge-pill px-3 py-2">CDD</span>
+                    {% else %}
+                        <span class="badge badge-info badge-pill px-3 py-2">Stage</span>
+                    {% endif %}
+                </div>
+                <div class="col-sm-3">
+                    <dt class="text-muted small">Début</dt>
+                    <dd>{{ contratActif.dateDebut|date('d/m/Y') }}</dd>
+                </div>
+                <div class="col-sm-3">
+                    <dt class="text-muted small">Fin</dt>
+                    <dd>{{ contratActif.dateFin ? contratActif.dateFin|date('d/m/Y') : '—' }}</dd>
+                </div>
+                <div class="col-sm-3">
+                    <dt class="text-muted small">Salaire de base</dt>
+                    <dd><strong>{{ contratActif.salaireBase|number_format(0, ',', ' ') }} FCFA</strong></dd>
+                </div>
+            </div>
+            {% if contratActif.periodeEssai %}
+                <span class="badge badge-secondary mt-2">Période d'essai</span>
+            {% endif %}
+        {% else %}
+            <p class="text-muted mb-0">Cet employé n'a aucun contrat actif.</p>
+        {% endif %}
+    </div>
+</div>
+
+{# ---- Évaluations --------------------------------------------------------- #}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <strong>Évaluations ({{ employe.evaluations|length }})</strong>
+    </div>
+    {% if employe.evaluations|length > 0 %}
+        <div class="card-body p-0">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Période</th>
+                        <th>Date</th>
+                        <th>Note</th>
+                        <th>Commentaire</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for eval in employe.evaluations %}
+                        <tr>
+                            <td>{{ eval.periode }}</td>
+                            <td>{{ eval.dateEvaluation|date('d/m/Y') }}</td>
+                            <td>
+                                <span class="badge {{ eval.note >= 14 ? 'badge-success' : (eval.note >= 10 ? 'badge-warning text-dark' : 'badge-danger') }}">
+                                    {{ eval.note }}/20
+                                </span>
+                            </td>
+                            <td><small class="text-muted">{{ eval.commentaire ?? '—' }}</small></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card-body">
+            <p class="text-muted mb-0">Aucune évaluation enregistrée.</p>
+        </div>
+    {% endif %}
+</div>
+
+{# ---- Congés -------------------------------------------------------------- #}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <strong>Congés ({{ employe.conges|length }})</strong>
+    </div>
+    {% if employe.conges|length > 0 %}
+        <div class="card-body p-0">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Type</th>
+                        <th>Du</th>
+                        <th>Au</th>
+                        <th>Statut</th>
+                        <th>Motif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for conge in employe.conges %}
+                        {% set sv = conge.statut.value %}
+                        <tr>
+                            <td>{{ conge.typeConge.value|replace({'_': ' '})|title }}</td>
+                            <td>{{ conge.dateDebut|date('d/m/Y') }}</td>
+                            <td>{{ conge.dateFin|date('d/m/Y') }}</td>
+                            <td>
+                                <span class="badge {{ statutClasses[sv] ?? 'badge-secondary' }}">
+                                    {{ statutLabels[sv] ?? sv }}
+                                </span>
+                            </td>
+                            <td><small class="text-muted">{{ conge.motif ?? '—' }}</small></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card-body">
+            <p class="text-muted mb-0">Aucun congé enregistré.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
